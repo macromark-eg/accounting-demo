@@ -164,6 +164,73 @@ html[data-lang=en] td,html[data-lang=en] th{text-align:left}
 html[data-lang=en] .opt{text-align:left}
 html[data-lang=en] #side a.on{box-shadow:inset 3px 0 0 var(--gold)}
 @media(max-width:860px){html[data-lang=en] #side{left:0;right:auto;transform:translateX(-105%)}html[data-lang=en] #side.open{transform:none}}
+/* readability pass */
+:root{--ink:#0f172a;--mut:#475467;--line:#d3cdbd}
+html{-webkit-text-size-adjust:100%}
+body{font-size:19px;line-height:1.95;letter-spacing:0}
+main{padding:20px 16px 40px}
+h1{font-size:30px;line-height:1.45;margin:12px 0;font-weight:800}
+h2{font-size:24px;line-height:1.5;margin:0 0 12px;font-weight:800}
+h3{font-size:21px;line-height:1.55;margin:20px 0 8px;font-weight:700}
+p{margin:10px 0}
+.card{padding:22px 20px;margin:16px 0;border-radius:18px;border:1px solid var(--line);box-shadow:0 2px 10px rgba(16,36,62,.07)}
+.mut,.mod small,.src,.badge,.chip{font-size:16px}
+.mut,.mod small{color:var(--mut)}
+button,.btn,a.go{font-size:19px;min-height:54px;padding:12px 22px;border-radius:14px;font-weight:700}
+button.sec{background:#e3dfd0;color:#0f172a}
+.opt{font-size:19px;padding:14px 16px;min-height:56px;line-height:1.7;margin:10px 0;border-width:2px;font-weight:500}
+.nav{margin:24px 0;gap:12px}
+.nav button{flex:1}
+table{font-size:18px}
+td,th{padding:10px 14px}
+.beta{font-size:17px;line-height:1.8;padding:14px 16px}
+.task{padding:16px 18px;margin:12px 0}
+.msg{font-size:18px;padding:12px 14px}
+input[type=search],textarea,.jl select,.jl input,.fin input,.fin select{font-size:18px;padding:14px;min-height:54px;border:2px solid #b8b09b}
+textarea{min-height:140px}
+.jl{gap:10px}
+#cbar{padding:10px 12px}
+#cbar .co{font-size:17px}
+#cbar .k{padding:6px 6px}
+#cbar .k small{font-size:14px}
+#cbar .k b{font-size:17px}
+#side{width:300px}
+#side .brand{font-size:24px}
+#side .sub{font-size:15px;color:#c3d3e6}
+#side .grp{font-size:15px;padding:18px 10px 6px}
+#side a{font-size:18px;padding:13px 12px;min-height:50px}
+#side .pc{font-size:15px;color:#c3d3e6}
+#side .new{font-size:13px}
+#menu{padding:8px 12px;min-height:52px}
+#menu button{font-size:18px;min-height:46px}
+.hero{padding:26px 22px;border-radius:22px}
+.hero p{font-size:19px;color:#e6eef8}
+.lesson li{margin:8px 0}
+summary{font-size:19px;padding:6px 0}
+.flip{font-size:21px;min-height:150px;padding:22px}
+#ov .bx{font-size:19px}
+#ov .bx h2{font-size:24px}
+#ov .bx input{font-size:19px;min-height:54px}
+@media(max-width:860px){
+ body{font-size:19px}
+ h1{font-size:28px}
+ main{padding:16px 14px 40px}
+ .grid{gap:14px}
+ #cbar{flex-wrap:wrap}
+ #cbar .co{width:100%}
+ #cbar .kp{gap:5px}
+ #cbar .k small{font-size:13px}
+ #cbar .k b{font-size:16px}
+ .jl{grid-template-columns:1fr}
+}
+html[data-theme=dark]{--ink:#f1f5fb;--mut:#b4c2d4;--line:#34445c;--acc:#4cc3cc;--acc2:#a5e0e5}
+html[data-theme=dark] button{color:#fff}
+html[data-theme=dark] .hero button{color:#3a2800}
+html[data-theme=dark] button.ok{color:#fff}
+html[data-theme=dark] button.sec,html[data-theme=dark] .tabs button{color:#f1f5fb;background:#2a3b55}
+html[data-theme=dark] .card{border-color:#34445c}
+html[data-theme=dark] #side .sub,html[data-theme=dark] #side .pc{color:#c3d3e6}
+html[data-theme=dark] input,html[data-theme=dark] textarea,html[data-theme=dark] select{background:#0f1a2a;color:#f1f5fb;border-color:#4a5e7a}
 </style>
 </head>
 <body>
