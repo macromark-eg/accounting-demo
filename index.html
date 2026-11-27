@@ -401,11 +401,11 @@ function ov(h){var o=document.getElementById('ov');document.getElementById('ovb'
 function ovClose(){document.getElementById('ov').style.display='none'}
 function askName(){ov('<h2>أهلاً بيك</h2><p>اكتب اسمك عشان نبدأ النسخة التجريبية المجانية</p><input id="nm" maxlength="40" placeholder="اسمك" autocomplete="name"><button class="go" style="border:0;cursor:pointer;font-family:inherit" onclick="setName()">ابدأ</button>');setTimeout(function(){var e=document.getElementById('nm');if(e)e.focus()},50)}
 function setName(){var v=(document.getElementById('nm').value||'').trim();if(v.length<2){document.getElementById('nm').style.borderColor='#c00';return}S.name=v.slice(0,40);save();ovClose()}
-function lockOpen(m){if(!S.name){askName();return}var nm=S.name;var txt='أهلاً، أنا '+nm+' وعايز أشترك في النسخة الكاملة من كورس المحاسب العام.';
-ov('<h2>'+ic('lock')+' '+esc(nm)+'</h2><p>'+esc(nm)+'، للاشتراك في النسخة الكاملة من الكورس تواصل مع مارك على واتساب.</p><a class="go" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent(txt)+'">اضغط هنا للتواصل</a><button class="cl" onclick="ovClose()">إغلاق</button>')}
-if(!S.name)askName();
+function lockOpen(m){var txt='أهلاً، أنا عايز أشترك في النسخة الكاملة من كورس المحاسب العام.';
+ov('<h2>'+ic('lock')+' '+esc(MODS[m])+'</h2><p>للاشتراك في النسخة الكاملة من الكورس تواصل معنا على واتساب.</p><a class="go" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent(txt)+'">اضغط هنا للتواصل</a><button class="cl" onclick="ovClose()">إغلاق</button>')}
+
 window.onhashchange=render;
 render();
 </script>
 </body>
- </html>
+                                        </html>
