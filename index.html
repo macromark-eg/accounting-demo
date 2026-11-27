@@ -246,7 +246,10 @@ function exScore(l){var n=0,d=0;l.x.forEach(function(q,j){var c=S.xs&&S.xs[l.i+'
 function exPick(i,j,k){var l=L[i];S.xs=S.xs||{};var key=i+'_'+j;if(S.xs[key]!=null)return;S.xs[key]=k;save();var q=l.x[j];snd(k==q.a?'ok':'no');var el=document.getElementById('ex'+key);el.querySelectorAll('.opt').forEach(function(b,z){b.disabled=true;if(z==q.a)b.classList.add('right');else if(z==k)b.classList.add('wrong')});el.insertAdjacentHTML('beforeend',exFb(q,k));document.getElementById('exs'+i).innerHTML=exScore(l)}
 function exReset(i){var l=L[i];l.x.forEach(function(q,j){delete S.xs[i+'_'+j]});save();lesson(i)}
 
-function audCard(i){var n=('0'+i).slice(-2);return '<div class="card aud"><h2>'+ic('vol')+' اسمع الدرس</h2><audio controls preload="none" src="audio/l'+n+'.mp3" onerror="this.style.display=\'none\';document.getElementById(\'audn\').textContent=\'التسجيل الصوتي لسه بيتجهز. تقدر تسمع الدرس بصوت المتصفح:\'"></audio><p class="mut" id="audn">تسجيل صوتي مولّد بالذكاء الاصطناعي بلهجة مصرية (نسخة تجريبية). لو الصوت مش شغال: </p><p><button class="sec" onclick="speakL('+i+')">اسمع بصوت المتصفح</button> <button class="sec" onclick="speechSynthesis&&speechSynthesis.cancel()">إيقاف</button></p></div>'}
+function audCard(i){return '<div class="card aud"><h2>'+ic('vol')+' اسمع الدرس</h2><audio id="au" controls style="display:none"></audio><p class="mut" id="audn">تسجيل صوتي مولّد بالذكاء الاصطناعي بلهجة مصرية (نسخة تجريبية).</p><p><button onclick="loadAud('+i+')" id="audb">'+ic('play')+' حمّل واسمع الدرس</button> <button class="sec" onclick="speakL('+i+')">اسمع بصوت المتصفح</button> <button class="sec" onclick="speechSynthesis&&speechSynthesis.cancel()">إيقاف</button></p></div>'}
+function loadAud(i){var n=('0'+i).slice(-2),b=document.getElementById('audb'),m=document.getElementById('audn');b.disabled=true;m.textContent='جاري تحميل الصوت...';var s='',k=0;
+ function nx(){return fetch('audio/l'+n+'_'+k+'.txt').then(function(r){if(!r.ok)return null;return r.text()}).then(function(x){if(x==null)return;s+=x.trim();k++;return nx()})}
+ nx().then(function(){if(!s)throw 0;var bin=atob(s),u=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)u[j]=bin.charCodeAt(j);var a=document.getElementById('au');a.src=URL.createObjectURL(new Blob([u],{type:'audio/mpeg'}));a.style.display='block';m.textContent='تسجيل صوتي مولّد بالذكاء الاصطناعي بلهجة مصرية (نسخة تجريبية).';b.style.display='none';a.play().catch(function(){})}).catch(function(){b.disabled=false;m.textContent='التسجيل الصوتي مش متاح دلوقتي. تقدر تسمع الدرس بصوت المتصفح.'})}
 function speakL(i){try{var l=L[i],tx=[];l.s.forEach(function(s){if(s.h=='الشرح'||s.h=='ملخص')s.b.forEach(function(b){if(b.t&&b.t.indexOf(' | ')<0)tx.push(b.t)})});var u=new SpeechSynthesisUtterance(tx.join('. '));u.lang='ar-EG';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function ans(i,k,v){S.ans[i+'_'+k]=v;save()}
 function toggle(i){if(S.done[i])delete S.done[i];else{S.done[i]=Date.now();snd('done');toast('أحسنت. خلصت الدرس.',1)}save();render()}
@@ -411,4 +414,4 @@ window.onhashchange=render;
 render();
 </script>
 </body>
-</html>
+              </html>
